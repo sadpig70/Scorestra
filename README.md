@@ -1,5 +1,8 @@
 # Scorestra
 
+[![CI](https://github.com/sadpig70/Scorestra/actions/workflows/ci.yml/badge.svg)](https://github.com/sadpig70/Scorestra/actions/workflows/ci.yml)
+
+
 > **다차원 요인을 가중 점수로 매기고, 등급 tier로 분류해, 분포·우선순위로 집계하는 결정론 평가-스코어링 플랫폼.**
 > `score → classify → aggregate` — 하나의 커널, N개 도메인 스코어 팩.
 
@@ -28,7 +31,7 @@ Scorestra는 그 레시피로 emit된 결과다 — Certstra(4번째)에 이은 
 | [Clearstra](https://github.com/sadpig70/Clearstra) | clear | 청산/가격 |
 | [Routestra](https://github.com/sadpig70/Routestra) | route | 자원 라우팅(score→select) |
 | [Certstra](https://github.com/sadpig70/Certstra) | certify | 인증 verdict |
-| **Scorestra** | **score** | **가중 스코어 → 등급 분류 → 분포 집계 (M15)** |
+| **[Scorestra](https://github.com/sadpig70/Scorestra)** | **score** | **가중 스코어 → 등급 분류 → 분포 집계 (M15)** |
 
 ## 스코어링 machine (커널)
 
