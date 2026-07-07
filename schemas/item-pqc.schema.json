@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PqcExposure crypto-asset item (factor digests in [0,1])",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": {"type": "string"},
+    "crypto_risk": {"type": "number", "minimum": 0, "maximum": 1},
+    "criticality": {"type": "number", "minimum": 0, "maximum": 1},
+    "service_overlap": {"type": "number", "minimum": 0, "maximum": 1},
+    "update_friction": {"type": "number", "minimum": 0, "maximum": 1},
+    "qualification": {"type": "number", "minimum": 0, "maximum": 1},
+    "gap_pressure": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LoopKit automation-loop item (factor digests in [0,1])",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": {"type": "string"},
+    "impact": {"type": "number", "minimum": 0, "maximum": 1},
+    "autonomy": {"type": "number", "minimum": 0, "maximum": 1},
+    "frequency": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}

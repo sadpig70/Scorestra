@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LazarettoStage organism release-risk item (factor digests in [0,1])",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": {"type": "string"},
+    "trait_pressure": {"type": "number", "minimum": 0, "maximum": 1},
+    "ecosystem_pressure": {"type": "number", "minimum": 0, "maximum": 1},
+    "containment_gap": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}
