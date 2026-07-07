@@ -5,7 +5,7 @@ import unittest
 
 from scorestra_packs.loader import load_packs, run_assess
 
-EXPECTED = {"pqc-exposure", "loop-kit", "lazaretto-risk"}
+EXPECTED = {"pqc-exposure", "loop-kit", "lazaretto-risk", "detour-posture", "field-posture"}
 
 
 class TestRegistry(unittest.TestCase):

@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","title":"DetourDesk promise item","type":"object","required":["id"],"properties":{"id":{"type":"string"},"delay_delta":{"type":"number"},"buffer_days":{"type":"number"},"reliability":{"type":"number","minimum":0,"maximum":1}}}

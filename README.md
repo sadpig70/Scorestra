@@ -38,7 +38,9 @@ Scorestra는 그 레시피로 emit된 결과다 — Certstra(4번째)에 이은 
 ```
 score(item, weights)      # 가중 다요인 점수 = clamp(Σ value·weight), [0,1]
 classify(score, bands)    # 등급 band 분류 (임계값 내림차순)
-assess(items, weights, bands, now)  # 항목별 score+tier → count_by_tier · ranking · top · mean
+assess(items, weights, bands, now)     # score->band 모드: 항목별 score+tier → 분포·ranking·top
+classify_by_rules(item, rules)          # rule-ladder: 다변수 조건(all/any) 사다리 → tier
+assess_rules(items, rules, now)         # rule-ladder 모드: 항목별 tier → 분포
 ```
 
 팩은 **순수 도메인 데이터**만 기여한다: `weights`(요인→가중치) + `bands`(등급 임계값). 스코어링·집계
@@ -46,8 +48,8 @@ assess(items, weights, bands, now)  # 항목별 score+tier → count_by_tier · 
 
 ## 레퍼런스 팩
 
-`pqc-exposure`(ForgeQuarantine PQC 노출: 6요인 → urgent/high/monitor/archive) · `loop-kit`(LoopKit 자동화 루프 노출: impact·autonomy·frequency → full_loop/pause_ready/noticeable/ambient) · `lazaretto-risk`(LazarettoStage 생물 방출 위험: trait·ecosystem·containment → critical/constrained/watched/permissive). 각 팩은 `source_project`로 원본(github.com/sadpig70/*)을 추적하고, 소스 있으면 실행되는 parity 테스트를
-동봉한다(`tests/test_*_parity.py`, CI에선 skip). (DetourDesk·FieldRoot는 가중 점수는 같으나 **2-변수 분류**(score+보조차원)라 단일-score→band 커널에 안 맞음 — 2-D band 커널 확장 후보.)
+`pqc-exposure`(ForgeQuarantine PQC 노출: 6요인 → urgent/high/monitor/archive) · `loop-kit`(LoopKit 자동화 루프 노출: impact·autonomy·frequency → full_loop/pause_ready/noticeable/ambient) · `lazaretto-risk`(LazarettoStage 생물 방출 위험: trait·ecosystem·containment → critical/constrained/watched/permissive) · `detour-posture`(DetourDesk 공급망 promise: delay-vs-buffer AND reliability) · `field-posture`(FieldRoot plot: risk OR cloud-dependence). 각 팩은 `source_project`로 원본(github.com/sadpig70/*)을 추적하고, 소스 있으면 실행되는 parity 테스트를
+동봉한다(`tests/test_*_parity.py`, CI에선 skip). 커널은 두 분류 모드를 지원한다: **단일-score→band**(가중 점수 → 등급) + **rule-ladder**(다변수 AND/OR — DetourDesk 2-변수 AND, FieldRoot 2-변수 OR). 후자는 전자의 일반화다.
 
 ## 결정론 경계
 
